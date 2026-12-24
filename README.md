@@ -13,7 +13,8 @@ Built as part of learning **CAD for IC Design**
 - Compares path length and cells visited
 - Routes 3 nets one after another with a congestion cost, so later
   nets avoid cells already used by earlier nets
-- Generates a routing diagram, congestion heatmap, and benchmark chart
+- Benchmarks both algorithms on 50x50 grids
+- Studies how obstacle density affects routing success
 
 ## Results
 
@@ -46,11 +47,6 @@ Built as part of learning **CAD for IC Design**
 
 ![Congestion Heatmap](congestion_heatmap.png)
 
-## Benchmark Chart
-
-![Benchmark Chart](benchmark_chart.png)
-
-## How to Run
 ## Obstacle Density Experiment
 
 50x50 grid, 10 test cases at each obstacle density.
@@ -65,7 +61,15 @@ As obstacle density increases, A*'s advantage decreases and
 routing success drops sharply.
 
 ![Density Chart](density_chart.png)
+
+## How to Run
+
+```bash
+pip install matplotlib
+python lee_routing.py
+python benchmark.py
 python density_experiment.py
+```
 
 ## Concepts Used
 
@@ -73,6 +77,7 @@ python density_experiment.py
 - A* Search with Manhattan heuristic and tie-breaking
 - Congestion-aware cost function
 - Multi-net sequential routing
+- Obstacle density analysis
 
 ## Future Work
 
