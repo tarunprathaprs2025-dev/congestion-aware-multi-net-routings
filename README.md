@@ -1,86 +1,103 @@
-# Congestion-Aware Multi-Net Routing
+# Congestion-Aware Multi-Net Routing with ML-Based Routability Prediction
 
-A Python implementation of maze routing for VLSI physical design,
-comparing **Lee's Algorithm (BFS)** with **A\* Search**, extended to
-congestion-aware multi-net routing with visualization.
+A VLSI CAD project that combines congestion-aware maze routing with machine learning-based routability prediction.
 
-Built as part of learning **CAD for IC Design** 
+## Phase 1: Congestion-Aware Routing
 
-## What This Project Does
+- Compared Lee's Algorithm (BFS) with A* search for maze routing
+- Extended routing to multiple nets with a congestion cost
+- Later nets choose alternate paths when the total cost is lower
+- Generated routing diagram and congestion heatmap
 
-- Routes a wire on a grid with obstacles using Lee's Algorithm
-- Routes the same wire using A* with Manhattan distance heuristic
-- Compares path length and cells visited
-- Routes 3 nets one after another with a congestion cost, so later
-  nets avoid cells already used by earlier nets
-- Benchmarks both algorithms on 50x50 grids
-- Studies how obstacle density affects routing success
+### Results
 
-## Results
+- Multi-net routing on a 10x10 grid: 3 nets routed with 4 congestion cells
+- Benchmark on a 50x50 grid with 15% obstacles: A* visited 84.7% fewer cells than Lee's Algorithm
+- Obstacle density experiment: As obstacles increased from 15% to 35%, A*'s advantage dropped from 84.7% to 43.1%, and successful routes fell from 10/10 to 4/10
 
-### Single Net (10x10 grid)
+## Phase 2: ML-Based Routability Prediction
 
-| Algorithm | Path Length | Cells Visited |
-|---|---:|---:|
-| Lee | 19 | 93 |
-| A* | 19 | 35 |
+The model predicts whether a placement is routable before routing begins.
 
-### Benchmark (50x50 grid, 15% obstacles, 10 test cases)
+### Features
 
-| Algorithm | Avg. Path Length | Avg. Cells Visited | Avg. Time |
-|---|---:|---:|---:|
-| Lee | 99 | 2126.6 | 2.72 ms |
-| A* | 99 | 325.6 | 0.60 ms |
+- Cell density
+- Net count
+- Total HPWL
+- Average HPWL
 
-**A\* visited 84.7% fewer cells than Lee, with the same path length.**
+### Dataset
 
-### Multi-Net Routing
+- Generated 1,000 synthetic placements using the A* router
+- 501 routable placements
+- 499 not routable placements
+- A placement is labelled routable when all nets are routed and congestion cells are 8 or fewer
 
-- 3 nets routed successfully
-- Total congestion cells: 4
+### Model Comparison
 
-## Routing Diagram
+| Model | Accuracy |
+|---|---:|
+| Logistic Regression | 83.5% |
+| Random Forest | 81.0% |
+| Decision Tree | 78.0% |
 
-![Routing Diagram](routing_diagram.png)
+Logistic Regression performed best.
 
-## Congestion Heatmap
+### Feature Importance
 
-![Congestion Heatmap](congestion_heatmap.png)
+- Cell density: 40.75%
+- Total HPWL: 34.31%
+- Net count: 12.54%
+- Average HPWL: 12.40%
 
-## Obstacle Density Experiment
+## Recommendation
 
-50x50 grid, 10 test cases at each obstacle density.
+If a placement is predicted not routable, the system searches for nearby cell density and HPWL values that make the placement routable with at least 80% probability.
 
-| Obstacle Density | Successful Routes | Lee Cells Visited | A* Cells Visited | A* Reduction |
-|---:|---:|---:|---:|---:|
-| 15% | 10/10 | 2126.6 | 325.6 | 84.7% |
-| 25% | 9/10 | 1863.2 | 434.7 | 76.7% |
-| 35% | 4/10 | 1337.5 | 760.8 | 43.1% |
+Net count is kept fixed because it comes from the design. Realistic limits are applied so recommendations remain practical.
 
-As obstacle density increases, A*'s advantage decreases and
-routing success drops sharply.
+## Final Demo
 
-![Density Chart](density_chart.png)
+`final_demo.py` connects the complete flow:
 
-## How to Run
+1. Create a placement
+2. Calculate cell density, net count, and HPWL
+3. Predict routability using ML
+4. Recommend nearby routable values if needed
+5. Route using congestion-aware A*
+6. Compare ML prediction with the actual routing result
 
-```bash
-pip install matplotlib
-python lee_routing.py
-python benchmark.py
-python density_experiment.py
-```
+## Files
 
-## Concepts Used
+- `lee_routing.py` - Lee, A*, and multi-net routing
+- `benchmark.py` - Lee vs A* benchmark
+- `density_experiment.py` - Obstacle density experiment
+- `create_dataset.py` - Synthetic dataset generation
+- `dataset.csv` - Generated dataset with 1,000 samples
+- `train_model.py` - Random Forest training and evaluation
+- `compare_models.py` - ML model comparison
+- `create_charts.py` - Feature importance and confusion matrix charts
+- `predict_routability.py` - Predict routability for new placement features
+- `recommend_routable.py` - Recommend nearby routable values
+- `final_demo.py` - Complete ML + routing demo
 
-- Lee's Algorithm / Breadth-First Search
-- A* Search with Manhattan heuristic and tie-breaking
-- Congestion-aware cost function
-- Multi-net sequential routing
-- Obstacle density analysis
+## Tools Used
 
-## Future Work
+- Python
+- NumPy
+- Pandas
+- scikit-learn
+- Matplotlib
+- VS Code
 
-- Rip-up and reroute for congested nets
-- Net ordering optimization
-- Larger grid sizes and obstacle densities
+## Concepts
+
+- VLSI Physical Design
+- CAD for IC Design
+- Maze Routing
+- Lee's Algorithm
+- A* Search
+- Congestion-Aware Routing
+- HPWL
+- Routability-Driven Placement
+- Machine Learning for VLSI CAD
