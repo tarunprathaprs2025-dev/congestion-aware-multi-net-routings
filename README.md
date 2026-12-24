@@ -51,12 +51,21 @@ Built as part of learning **CAD for IC Design**
 ![Benchmark Chart](benchmark_chart.png)
 
 ## How to Run
+## Obstacle Density Experiment
 
-```bash
-pip install matplotlib
-python lee_routing.py
-python benchmark.py
-```
+50x50 grid, 10 test cases at each obstacle density.
+
+| Obstacle Density | Successful Routes | Lee Cells Visited | A* Cells Visited | A* Reduction |
+|---:|---:|---:|---:|---:|
+| 15% | 10/10 | 2126.6 | 325.6 | 84.7% |
+| 25% | 9/10 | 1863.2 | 434.7 | 76.7% |
+| 35% | 4/10 | 1337.5 | 760.8 | 43.1% |
+
+As obstacle density increases, A*'s advantage decreases and
+routing success drops sharply.
+
+![Density Chart](density_chart.png)
+python density_experiment.py
 
 ## Concepts Used
 
