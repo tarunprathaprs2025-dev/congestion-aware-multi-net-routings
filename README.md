@@ -4,8 +4,7 @@ A Python implementation of maze routing for VLSI physical design,
 comparing **Lee's Algorithm (BFS)** with **A\* Search**, extended to
 congestion-aware multi-net routing with visualization.
 
-Built as part of learning **CAD for IC Design** (Module 4: Signal and
-Clock Routing).
+Built as part of learning **CAD for IC Design** 
 
 ## What This Project Does
 
